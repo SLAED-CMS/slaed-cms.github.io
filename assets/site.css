@@ -65,6 +65,9 @@ article {
   scroll-margin-top: 20px;
 }
 article:not([hidden]) + article:not([hidden]) { margin-top: 20px; }
+/* On a direct language link, native fragment scrolling runs after the script.
+   Keep the header in view. Section headings still have their own offset. */
+main:has(article[hidden]) article { scroll-margin-top: 100vh; }
 .kicker {
   margin: 0;
   color: var(--blue);

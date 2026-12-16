@@ -17,7 +17,10 @@ function showTranslation() {
     else link.removeAttribute('aria-current');
   }
   for (const link of document.querySelectorAll('.services a, .logo')) link.hash = lang;
-  document.title = selected.querySelector('h1').textContent + ' · ' + selected.querySelector('.kicker').textContent;
+  const heading = selected.querySelector('h1').textContent;
+  const product = selected.querySelector('.kicker').textContent;
+  const name = product.split(' · ')[0];
+  document.title = heading.includes(name) ? heading : heading + ' · ' + product;
   if (target && target !== selected) target.scrollIntoView();
   else if (target) window.scrollTo(0, 0);
 }
