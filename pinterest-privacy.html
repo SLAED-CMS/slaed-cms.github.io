@@ -42,12 +42,15 @@ a { color: var(--link); overflow-wrap: anywhere; }
 code { background: var(--code); padding: 1px 6px; border-radius: 6px; font-size: 14px; }
 footer { margin-top: 28px; color: var(--muted); font-size: 14px; text-align: center; }
 footer a { color: var(--muted); }
+nav a:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 550px) { main { padding: 16px 10px 32px; } nav a { font-size: 13px; padding: 6px 9px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 <main>
   <header>
-    <a class="logo" href="https://slaed.net/" aria-label="SLAED CMS"><svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="112" height="34" version="1.1" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
+    <a class="logo" href="pinterest.html" aria-label="SLAED CMS · Pinterest"><svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="112" height="34" version="1.1" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
 viewBox="0 0 8832.5 2699.39"
  xmlns:xlink="http://www.w3.org/1999/xlink"
  xmlns:xodm="http://www.corel.com/coreldraw/odm/2003">
@@ -72,9 +75,13 @@ viewBox="0 0 8832.5 2699.39"
   </g>
  </g>
 </svg></a>
-    <nav aria-label="On this page"><a href="#data">Data use</a><a href="#deletion">Data deletion</a></nav>
+    <nav aria-label="Navigation">
+      <a href="#en" lang="en">English</a><a href="#ru" lang="ru">Русский</a>
+      <a href="pinterest.html">SLAED CMS</a><a href="#deletion">Data deletion</a><a href="pinterest-terms.html">Terms</a>
+    </nav>
   </header>
-  <article>
+
+  <article id="en" lang="en">
     <p class="kicker">SLAED CMS · Pinterest integration</p>
     <h1>Privacy policy</h1>
     <p class="meta">Last updated 16 December 2026</p>
@@ -94,7 +101,29 @@ viewBox="0 0 8832.5 2699.39"
     <p>The maintainer keeps credentials while the integration is connected and removes them when disconnecting it. Publication records and reports are kept only as needed to check published Pins and compare performance. Removing a local record does not remove a Pin from Pinterest.</p>
     <p>For access, correction, erasure or restriction of personal data, or to object to processing, email <a href="mailto:support@slaed.net">support@slaed.net</a>. Include the relevant Pin or profile link. Do not send passwords or access tokens. You may also contact your data protection authority.</p>
   </article>
-  <footer>© 2005–2026 Eduard Laas · <a href="https://slaed.info/">SLAED CMS documentation</a></footer>
+
+  <article id="ru" lang="ru">
+    <p class="kicker">SLAED CMS · Интеграция с Pinterest</p>
+    <h1>Политика конфиденциальности</h1>
+    <p class="meta">Обновлено 16 декабря 2026 года</p>
+    <p>За работу интеграции и обработку персональных данных отвечает Эдуард Лаас (Ostercappeln, Германия). Для связи пишите на <a href="mailto:support@slaed.net">support@slaed.net</a>.</p>
+    <p>Разработчик SLAED CMS использует настольное приложение SocioTron для ведения <a href="https://www.pinterest.com/slaed_cms/">бизнес-аккаунта проекта в Pinterest</a>. Подключить аккаунт может только разработчик. Посетителям доски входить в SocioTron не требуется.</p>
+    <h2 id="data-ru">Какие данные нужны приложению и зачем</h2>
+    <ul>
+      <li><strong>Профиль и доски.</strong> Приложение проверяет подключение по идентификатору и имени пользователя. По названиям и идентификаторам досок оно находит <a href="https://www.pinterest.com/slaed_cms/slaed-cms/">доску SLAED CMS</a>.</li>
+      <li><strong>Публикации.</strong> Приложение передаёт в Pinterest оригинальные изображения, заголовки, описания и ссылки. Чтобы проверить публикации, оно читает пины своего аккаунта, включая их идентификаторы, заголовки, даты и ссылки.</li>
+      <li><strong>Отчёты.</strong> По числу подписчиков, показам, кликам и другим сводным показателям разработчик оценивает, какие инструкции полезны читателям. Приложение не запрашивает личные сообщения, историю просмотров отдельных читателей или рекламные аудитории.</li>
+    </ul>
+    <p>В части персональных данных основанием обработки служит законный интерес в ведении собственного аккаунта проекта, проверке публикаций и ответах на обращения о конфиденциальности (ст. 6, п. 1, подп. f GDPR). Данные аккаунта не продаются. Интеграция не составляет профили посетителей и не обучает модели искусственного интеллекта на данных Pinterest.</p>
+    <h2>Хранение данных и внешние сервисы</h2>
+    <p>Pinterest проверяет вход и выдаёт токены OAuth. SocioTron хранит их на компьютере разработчика отдельно от синхронизируемых данных проекта. Пароль от Pinterest приложение не запрашивает.</p>
+    <p>Сведения о публикациях и отчёты хранятся на компьютерах разработчика. Для синхронизации данных проекта между ними разработчик использует закрытый репозиторий GitHub. Эта страница размещена на GitHub Pages. Порядок обработки данных самими сервисами описан в политиках конфиденциальности <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> и <a href="https://policy.pinterest.com/en/privacy-policy">Pinterest</a>.</p>
+    <h2 id="deletion-ru">Срок хранения, доступ и удаление</h2>
+    <p>Разработчик хранит данные доступа, пока интеграция подключена, и удаляет их при отключении. Сведения о публикациях и отчёты нужны на время проверки пинов и сравнения результатов. Удаление локальной записи не удаляет сам пин из Pinterest.</p>
+    <p>Чтобы получить доступ к персональным данным, исправить или удалить их, ограничить обработку либо возразить против неё, напишите на <a href="mailto:support@slaed.net">support@slaed.net</a>. Укажите ссылку на пин или профиль. Не присылайте пароли или токены. Также можно обратиться в надзорный орган по защите данных.</p>
+  </article>
+
+  <footer>© 2005–2026 Eduard Laas · <a href="https://slaed.net/">slaed.net</a> · <a href="pinterest.html">SLAED CMS</a> · <a href="pinterest-privacy.html">Privacy</a> · <a href="pinterest-terms.html">Terms</a></footer>
 </main>
 </body>
 </html>
